@@ -1,0 +1,73 @@
+{
+  "robot_type": "hand_6dof",
+  "description": "3D-printed dexterous hand with 6 MightyZAP linear actuators",
+  "degrees_of_freedom": 6,
+  "joints": [
+    {
+      "name": "index",
+      "motor_id": 0,
+      "type": "finger_bend",
+      "actuator": "MightyZAP",
+      "serial_device": "/dev/cu.usbserial-0001",
+      "protocol": "esp32_finger",
+      "position_range": [0, 4095],
+      "measurement": "angle_degrees"
+    },
+    {
+      "name": "middle",
+      "motor_id": 1,
+      "type": "finger_bend",
+      "actuator": "MightyZAP",
+      "serial_device": "/dev/cu.usbserial-0001",
+      "protocol": "esp32_finger",
+      "position_range": [0, 4095],
+      "measurement": "angle_degrees"
+    },
+    {
+      "name": "ring",
+      "motor_id": 2,
+      "type": "finger_bend",
+      "actuator": "MightyZAP",
+      "serial_device": "/dev/cu.usbserial-0001",
+      "protocol": "esp32_finger",
+      "position_range": [0, 4095],
+      "measurement": "angle_degrees"
+    },
+    {
+      "name": "pinky",
+      "motor_id": 3,
+      "type": "finger_bend",
+      "actuator": "MightyZAP",
+      "serial_device": "/dev/cu.usbserial-0001",
+      "protocol": "esp32_finger",
+      "position_range": [0, 4095],
+      "measurement": "angle_degrees"
+    },
+    {
+      "name": "thumb_curl",
+      "motor_id": null,
+      "type": "thumb_curl",
+      "actuator": "MightyZAP",
+      "serial_device": "/dev/cu.usbmodem5AF61114701",
+      "protocol": "esp32_thumb",
+      "position_range": "dynamic",
+      "measurement": "angle_degrees"
+    },
+    {
+      "name": "thumb_sweep",
+      "motor_id": null,
+      "type": "thumb_abduction",
+      "actuator": "MightyZAP",
+      "serial_device": "/dev/cu.usbmodem5AF61114701",
+      "protocol": "esp32_thumb",
+      "position_range": "dynamic",
+      "measurement": "distance_ratio"
+    }
+  ],
+  "tracking": {
+    "method": "mediapipe_hands",
+    "camera_index": 0,
+    "detection_confidence": 0.6,
+    "tracking_confidence": 0.6
+  }
+}

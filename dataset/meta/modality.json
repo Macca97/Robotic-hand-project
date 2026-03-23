@@ -1,0 +1,24 @@
+{
+    "state": {
+        "hand": {
+            "start": 0,
+            "end": 6
+        }
+    },
+    "action": {
+        "hand": {
+            "start": 0,
+            "end": 6
+        }
+    },
+    "video": {
+        "front": {
+            "original_key": "observation.images.front"
+        }
+    },
+    "annotation": {
+        "human.task_description": {
+            "original_key": "task_index"
+        }
+    }
+}

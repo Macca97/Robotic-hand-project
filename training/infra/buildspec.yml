@@ -1,0 +1,33 @@
+version: 0.2
+
+# CodeBuild spec for hand fine-tuning container image
+
+phases:
+  pre_build:
+    commands:
+      - echo "Build started on $(date)"
+      - export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+      - "export AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-west-2}"
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+      - "export IMAGE_REPO_NAME=${ECR_REPOSITORY_NAME:-hand-finetune}"
+      - "export IMAGE_TAG=${IMAGE_TAG:-latest}"
+      - "export IMAGE_URI=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME:$IMAGE_TAG"
+
+  build:
+    commands:
+      - echo "Building container..."
+      - cd $CODEBUILD_SRC_DIR
+      - docker build -t $IMAGE_REPO_NAME:$IMAGE_TAG .
+      - "docker tag $IMAGE_REPO_NAME:$IMAGE_TAG $IMAGE_URI"
+      - "docker tag $IMAGE_REPO_NAME:$IMAGE_TAG $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME:$CODEBUILD_BUILD_NUMBER"
+
+  post_build:
+    commands:
+      - "docker push $IMAGE_URI"
+      - "docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME:$CODEBUILD_BUILD_NUMBER"
+      - echo $IMAGE_URI > image_uri.txt
+      - echo "Build completed on $(date)"
+
+artifacts:
+  files:
+    - image_uri.txt

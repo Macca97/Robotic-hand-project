@@ -1,0 +1,26 @@
+{
+  "index": {
+    "open": 174.71,
+    "closed": 14.60
+  },
+  "middle": {
+    "open": 179.57,
+    "closed": 5.38
+  },
+  "ring": {
+    "open": 178.14,
+    "closed": 8.29
+  },
+  "pinky": {
+    "open": 176.67,
+    "closed": 2.49
+  },
+  "thumb_curl": {
+    "open": 169.73,
+    "closed": 100.04
+  },
+  "thumb_sweep": {
+    "open": 1.6,
+    "closed": 0.9
+  }
+}
